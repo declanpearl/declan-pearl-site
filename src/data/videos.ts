@@ -21,38 +21,44 @@ export const personalEdits: VideoItem[] = [1, 2, 3, 4].map((n) => ({
   needsReview: true,
 }))
 
+// South Texas Film Company gallery. Titles and descriptions are NOT shown on the
+// page (the gallery shows only the videos) but are kept here for organization and
+// used as accessible labels. "link" shows as a small link under that video.
 export const stfcVideos: VideoItem[] = [
   {
     id: 'psa',
-    title: 'Public Service Announcement',
-    description: 'PSA produced with South Texas Film Company. Will be linked to “Be the Change” only after the supplied file is confirmed to be that project.',
+    title: 'Be the Change',
+    description:
+      'My award-winning public service announcement, which received 1st Place Overall in the Texas State Annual PSA Competition.',
     category: 'stfc',
     group: 'Public Service Announcements',
     src: '/videos/psa.mp4',
     poster: '/thumbnails/psa.jpg',
     aspect: 'wide',
-    needsReview: true,
+    link: {
+      label: '1st Place Overall — Texas State Annual PSA Competition',
+      url: 'https://txsscweb1.txssc.txstate.edu/about/programs/youth-school-safety/annual-contest/psa.html',
+    },
   },
   {
     id: 'paloma-blanca',
     title: 'Paloma Blanca',
-    description: 'Production by South Texas Film Company. Category (narrative / creative) and description to be confirmed after review.',
+    description: 'Restaurant advertisement for Paloma Blanca, a Mexican restaurant, produced by South Texas Film Company.',
     category: 'stfc',
-    group: 'Narrative / Creative Productions',
+    group: 'Advertisements',
     src: '/videos/paloma-blanca.mp4',
     poster: '/thumbnails/paloma-blanca.jpg',
     aspect: 'wide',
-    needsReview: true,
   },
   {
     id: 'south-texas-film-reel',
     title: 'South Texas Film Company Reel',
-    description: 'Production reel. Will be presented as a showreel once its contents are confirmed.',
+    description:
+      "The official showreel for South Texas Film Company, highlighting the company's video production, cinematography, and creative work.",
     category: 'stfc',
-    group: 'Production Reels',
+    group: 'Showreel',
     src: '/videos/south-texas-film-reel.mp4',
     poster: '/thumbnails/south-texas-film-reel.jpg',
     aspect: 'wide',
-    needsReview: true,
   },
 ]
