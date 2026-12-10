@@ -18,7 +18,12 @@ import NotFound from './pages/NotFound'
 
 function ScrollTop() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo({ top: 0 }), [pathname])
+  // Curly braces matter here: in current Chrome, window.scrollTo() returns a Promise.
+  // Without braces that Promise became the effect's "cleanup", React tried to call it
+  // on the next page change, crashed, and the new page rendered blank until a refresh.
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [pathname])
   return null
 }
 
