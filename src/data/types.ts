@@ -19,6 +19,7 @@ export interface VideoItem {
   poster: string // e.g. /thumbnails/edit-01.jpg
   aspect?: 'vertical' | 'wide'
   needsReview?: boolean // true until you confirm the title/description
+  link?: { label: string; url: string } // optional small link shown under the video
 }
 
 export interface Award {
