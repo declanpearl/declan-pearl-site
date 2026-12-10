@@ -9,7 +9,6 @@ export default function CreativeMedia() {
   const tiktok = getSocial('editing-tiktok')
   const site = getSocial('stfc-site')
   const ig = getSocial('stfc-instagram')
-  const groups = Array.from(new Set(stfcVideos.map((v) => v.group)))
 
   return (
     <div className="cinema">
@@ -49,17 +48,9 @@ export default function CreativeMedia() {
         </div>
 
         <h3 className="sub">Production gallery</h3>
-        {groups.map((g) => (
-          <div key={g} className="video-group">
-            <h4 className="group-title">{g}</h4>
-            <div className="grid grid-2 videos">
-              {stfcVideos.filter((v) => v.group === g).map((v) => <VideoPlayer key={v.id} video={v} />)}
-            </div>
-          </div>
-        ))}
-
-        <h3 className="sub">Behind the scenes</h3>
-        <p className="muted">Behind-the-scenes photos and clips will be added here (add files to <code>/public/images</code> and list them in <code>src/data/videos.ts</code>).</p>
+        <div className="grid grid-2 videos">
+          {stfcVideos.map((v) => <VideoPlayer key={v.id} video={v} />)}
+        </div>
       </Section>
     </div>
   )
