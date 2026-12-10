@@ -1,13 +1,14 @@
 import { useState } from 'react'
-import { Film, Play } from 'lucide-react'
+import { ArrowUpRight, Film } from 'lucide-react'
 import type { VideoItem } from '../data/types'
 
-// Local-file player. Shows poster + play button; loads the file only when clicked
-// (optimized loading). If the file is missing, shows a clean placeholder.
+// Gallery video. The player (with its poster/first frame and normal controls) is
+// visible as soon as the page loads — no click needed to reveal it. It never
+// autoplays. Titles/descriptions stay in src/data/videos.ts but are not shown;
+// the title is used only as an accessible label for screen readers.
+// If the file is missing, a clean placeholder is shown instead.
 export default function VideoPlayer({ video }: { video: VideoItem }) {
-  const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
-  const [posterFailed, setPosterFailed] = useState(false)
 
   return (
     <figure className={`video-card ${video.aspect === 'vertical' ? 'vertical' : 'wide'}`}>
@@ -18,28 +19,25 @@ export default function VideoPlayer({ video }: { video: VideoItem }) {
             <p>Video file not added yet</p>
             <code>{video.src}</code>
           </div>
-        ) : playing ? (
+        ) : (
           <video
-            src={video.src}
-            poster={posterFailed ? undefined : video.poster}
+            // "#t=0.1" makes browsers (including iPhone Safari) show the first frame
+            // when no poster image exists, instead of a black box.
+            src={`${video.src}#t=0.1`}
+            poster={video.poster}
             controls
-            autoPlay
             playsInline
             preload="metadata"
             aria-label={video.title}
             onError={() => setFailed(true)}
           />
-        ) : (
-          <button className="video-poster" onClick={() => setPlaying(true)} aria-label={`Play ${video.title}`}>
-            {!posterFailed && <img src={video.poster} alt="" loading="lazy" onError={() => setPosterFailed(true)} />}
-            <span className="play-btn"><Play size={26} fill="currentColor" /></span>
-          </button>
         )}
       </div>
-      <figcaption>
-        <h3>{video.title}</h3>
-        <p>{video.description}</p>
-      </figcaption>
+      {video.link && (
+        <a className="video-link" href={video.link.url} target="_blank" rel="noopener noreferrer">
+          {video.link.label} <ArrowUpRight size={14} />
+        </a>
+      )}
     </figure>
   )
 }
